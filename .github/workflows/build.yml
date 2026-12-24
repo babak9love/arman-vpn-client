@@ -283,10 +283,19 @@ jobs:
       - name: Remove the key
         if: always()
         run: rm -f app/android/release.jks app/android/key.properties
+      # Keep the arm64-v8a APK in its own artifact so it can be
+      # downloaded independently from the other Android builds.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-arm64-v8a
+          path: out/Arman-VPN-Android-arm64-v8a.apk
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: android
-          path: out/*
+          path: |
+            out/*.apk
+            !out/Arman-VPN-Android-arm64-v8a.apk
           if-no-files-found: error
 
   linux:
